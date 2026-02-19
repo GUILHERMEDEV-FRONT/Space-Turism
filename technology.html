@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32x32.png">
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;700&family=Bellefair&family=Barlow:wght@400&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { 'dark': '#0B0D17', 'accent': '#D0D6F9' },
+                    fontFamily: {
+                        bellefair: ['Bellefair', 'serif'],
+                        barlow: ['"Barlow Condensed"', 'sans-serif'],
+                        text: ['Barlow', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <title>Space Tourism | Technology</title>
+</head>
+<body class="bg-dark text-white min-h-screen bg-[url('./assets/technology/background-technology-mobile.jpg')] md:bg-[url('./assets/technology/background-technology-tablet.jpg')] lg:bg-[url('./assets/technology/background-technology-desktop.jpg')] bg-cover bg-no-repeat overflow-x-hidden">
+
+    <header class="flex justify-between items-center p-6 md:p-0 md:pl-10 lg:pt-10">
+        <div class="z-50">
+            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48"><g fill="none" fill-rule="evenodd"><circle cx="24" cy="24" r="24" fill="#FFF"/><path fill="#0B0D17" d="M24 0c0 13.255-10.745 24-24 24 13.255 0 24 10.745 24 24 0-13.255 10.745-24 24-24-13.255 0-24-10.745-24-24z"/></g></svg>
+        </div>
+        <div class="hidden lg:block h-[1px] bg-white/25 flex-grow ml-16 -mr-8 z-20"></div>
+        <nav class="hidden md:block bg-white/5 backdrop-blur-xl px-12 lg:px-40 py-8">
+            <ul class="flex space-x-12 font-barlow tracking-[2.7px] text-sm uppercase">
+                <li><a href="index.html" class="hover:border-b-2 border-white/50 py-8">00 Home</a></li>
+                <li><a href="destination.html" class="hover:border-b-2 border-white/50 py-8">01 Destination</a></li>
+                <li><a href="crew.html" class="hover:border-b-2 border-white/50 py-8">02 Crew</a></li>
+                <li><a href="technology.html" class="border-b-2 border-white py-8">03 Technology</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container mx-auto lg:ml-40 lg:mr-0 px-0 pb-12 lg:pb-0">
+        <h5 class="text-center md:text-left text-base md:text-xl lg:text-[28px] tracking-[4.75px] font-barlow uppercase mt-8 lg:mt-16 px-6">
+            <span class="text-white/25 font-bold mr-4">03</span> Space Launch 101
+        </h5>
+
+        <div class="flex flex-col lg:flex-row items-center justify-between mt-12 lg:mt-20">
+            
+            <div class="order-1 lg:order-2 w-full lg:w-auto">
+                <img id="tech-img-portrait" src="./assets/technology/image-launch-vehicle-portrait.jpg" alt="Technology" class="hidden lg:block w-full h-auto">
+                <img id="tech-img-landscape" src="./assets/technology/image-launch-vehicle-landscape.jpg" alt="Technology" class="block lg:hidden w-full h-[170px] md:h-[310px] object-cover">
+            </div>
+
+            <div class="order-2 lg:order-1 flex flex-col lg:flex-row items-center lg:items-center space-y-8 lg:space-y-0 lg:space-x-12 mt-8 lg:mt-0 px-6">
+                
+                <div class="flex lg:flex-col space-x-4 lg:space-x-0 lg:space-y-8">
+                    <button onclick="updateTech(0)" class="tech-btn w-10 h-10 md:w-16 md:h-16 lg:w-20 lg:h-20 rounded-full border border-white/25 flex items-center justify-center font-bellefair text-base md:text-2xl lg:text-[32px] bg-white text-dark">1</button>
+                    <button onclick="updateTech(1)" class="tech-btn w-10 h-10 md:w-16 md:h-16 lg:w-20 lg:h-20 rounded-full border border-white/25 flex items-center justify-center font-bellefair text-base md:text-2xl lg:text-[32px] hover:border-white transition-all">2</button>
+                    <button onclick="updateTech(2)" class="tech-btn w-10 h-10 md:w-16 md:h-16 lg:w-20 lg:h-20 rounded-full border border-white/25 flex items-center justify-center font-bellefair text-base md:text-2xl lg:text-[32px] hover:border-white transition-all">3</button>
+                </div>
+
+                <div class="text-center lg:text-left lg:max-w-[470px]">
+                    <span class="font-barlow text-sm md:text-base tracking-[2.7px] text-accent uppercase">The terminology...</span>
+                    <h2 id="tech-name" class="font-bellefair text-2xl md:text-[40px] lg:text-[56px] uppercase mt-2 mb-4">Launch vehicle</h2>
+                    <p id="tech-desc" class="font-text text-accent text-[15px] md:text-base lg:text-lg leading-relaxed">
+                        A launch vehicle or carrier rocket is a rocket-propelled vehicle used to carry a payload from Earth's surface to space, usually to Earth orbit or beyond. Our WEB-X carrier rocket is the most powerful in operation.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="./js/technology.js"></script>
+</body>
+</html>

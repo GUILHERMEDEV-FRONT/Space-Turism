@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;700&family=Bellefair&family=Barlow:wght@400&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32x32.png">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { 'dark': '#0B0D17', 'accent': '#D0D6F9' },
+                    fontFamily: {
+                        bellefair: ['Bellefair', 'serif'],
+                        barlow: ['"Barlow Condensed"', 'sans-serif'],
+                        text: ['Barlow', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <title>Space Tourism - Destination</title>
+</head>
+<body class="bg-dark text-white min-h-screen bg-[url('./assets/destination/background-destination-mobile.jpg')] md:bg-[url('./assets/destination/background-destination-tablet.jpg')] lg:bg-[url('./assets/destination/background-destination-desktop.jpg')] bg-cover bg-no-repeat overflow-x-hidden">
+
+   <header class="flex justify-between items-center p-6 md:p-0 md:pl-10 lg:pt-10 w-full overflow-hidden">
+    <div class="z-[100]">
+        <img src="./assets/shared/logo.svg" alt="logo" class="w-10 h-10 md:w-12 md:h-12">
+    </div>
+
+    <button class="mobile-nav-toggle md:hidden z-[100] w-6 h-6 bg-[url('./assets/shared/icon-hamburger.svg')] bg-no-repeat bg-center transition-all duration-300" 
+            aria-controls="primary-navigation" 
+            aria-expanded="false">
+        <span class="sr-only">Menu</span>
+    </button>
+
+    <div class="hidden lg:block h-[1px] bg-white/25 flex-grow ml-16 -mr-8 z-20"></div>
+
+    <nav class="nav-links-container fixed md:static inset-y-0 right-0 left-1/4 md:left-auto bg-white/5 backdrop-blur-2xl z-[90] translate-x-full md:translate-x-0 transition-transform duration-500 ease-in-out md:flex md:items-center px-8 md:px-12 lg:px-32 py-24 md:py-8" 
+         data-visible="false">
+        
+        <ul class="flex flex-col md:flex-row space-y-8 md:space-y-0 md:space-x-12 font-barlow-condensed tracking-[2.7px] text-sm uppercase">
+            <li class="nav-item border-b-4 border-transparent hover:border-white/50 py-1 md:py-8 transition-all active-link-home">
+                <a href="index.html"><span class="font-bold mr-2 md:hidden lg:inline">00</span> Home</a>
+            </li>
+            <li class="nav-item border-b-4 border-transparent hover:border-white/50 py-1 md:py-8 transition-all active-link-dest">
+                <a href="destination.html"><span class="font-bold mr-2 md:hidden lg:inline">01</span> Destination</a>
+            </li>
+            <li class="nav-item border-b-4 border-transparent hover:border-white/50 py-1 md:py-8 transition-all active-link-crew">
+                <a href="crew.html"><span class="font-bold mr-2 md:hidden lg:inline">02</span> Crew</a>
+            </li>
+            <li class="nav-item border-b-4 border-transparent hover:border-white/50 py-1 md:py-8 transition-all active-link-tech">
+                <a href="technology.html"><span class="font-bold mr-2 md:hidden lg:inline">03</span> Technology</a>
+            </li>
+        </ul>
+    </nav>
+</header>
+
+    <main class="container mx-auto px-6 pb-12 lg:px-40">
+        <h5 class="text-center md:text-left text-base md:text-xl lg:text-[28px] tracking-[4.75px] font-barlow uppercase mt-8 lg:mt-16">
+            <span class="text-white/25 font-bold mr-4">01</span> Pick your destination
+        </h5>
+
+        <div class="flex flex-col lg:flex-row items-center lg:items-end justify-between mt-12 lg:mt-24">
+            
+            <div class="w-44 md:w-72 lg:w-[445px] animate-[spin_100s_linear_infinite]">
+                <img id="dest-image" src="./assets/destination/image-moon.png" alt="Planet" class="w-full h-auto">
+            </div>
+
+            <div class="lg:w-[445px] text-center lg:text-left mt-8 lg:mt-0">
+                <div class="flex justify-center lg:justify-start space-x-8 mb-8 text-accent font-barlow tracking-[2.7px] uppercase text-sm md:text-base">
+                    <button onclick="updateDestination('moon')" class="tab-link border-b-2 border-white text-white pb-3">Moon</button>
+                    <button onclick="updateDestination('mars')" class="tab-link border-b-2 border-transparent hover:border-white/50 pb-3 transition-all">Mars</button>
+                    <button onclick="updateDestination('europa')" class="tab-link border-b-2 border-transparent hover:border-white/50 pb-3 transition-all">Europa</button>
+                    <button onclick="updateDestination('titan')" class="tab-link border-b-2 border-transparent hover:border-white/50 pb-3 transition-all">Titan</button>
+                </div>
+
+                <h2 id="dest-name" class="font-bellefair text-[56px] md:text-[80px] lg:text-[100px] uppercase">Moon</h2>
+                <p id="dest-description" class="text-accent font-text text-[15px] md:text-base lg:text-lg leading-relaxed border-b border-[#383B4B] pb-8 md:pb-12">
+                    See our planet as you’ve never seen it before. A perfect relaxing trip away to help regain perspective and come back refreshed. While you’re there, take in some history by visiting the Luna 2 and Apollo 11 landing sites.
+                </p>
+
+                <div class="flex flex-col md:flex-row justify-center lg:justify-start mt-8 space-y-8 md:space-y-0 md:space-x-20 uppercase">
+                    <div>
+                        <span class="text-accent font-barlow text-sm tracking-[2.35px]">Avg. Distance</span>
+                        <p id="dest-distance" class="font-bellefair text-[28px] mt-3">384,400 km</p>
+                    </div>
+                    <div>
+                        <span class="text-accent font-barlow text-sm tracking-[2.35px]">Est. Travel Time</span>
+                        <p id="dest-travel" class="font-bellefair text-[28px] mt-3">3 days</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="./js/tabs.js"></script>
+</body>
+</html>

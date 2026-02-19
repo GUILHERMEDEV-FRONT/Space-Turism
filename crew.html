@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;700&family=Bellefair&family=Barlow:wght@400&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32x32.png">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { 'dark': '#0B0D17', 'accent': '#D0D6F9' },
+                    fontFamily: {
+                        bellefair: ['Bellefair', 'serif'],
+                        barlow: ['"Barlow Condensed"', 'sans-serif'],
+                        text: ['Barlow', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <title>Space Tourism | Crew</title>
+</head>
+<body class="bg-dark text-white min-h-screen bg-[url('./assets/crew/background-crew-mobile.jpg')] md:bg-[url('./assets/crew/background-crew-tablet.jpg')] lg:bg-[url('./assets/crew/background-crew-desktop.jpg')] bg-cover bg-no-repeat overflow-x-hidden">
+
+    <header class="flex justify-between items-center p-6 md:p-0 md:pl-10 lg:pt-10">
+        <div class="z-50">
+            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48"><g fill="none" fill-rule="evenodd"><circle cx="24" cy="24" r="24" fill="#FFF"/><path fill="#0B0D17" d="M24 0c0 13.255-10.745 24-24 24 13.255 0 24 10.745 24 24 0-13.255 10.745-24 24-24-13.255 0-24-10.745-24-24z"/></g></svg>
+        </div>
+        <div class="hidden lg:block h-[1px] bg-white/25 flex-grow ml-16 -mr-8 z-20"></div>
+        <nav class="hidden md:block bg-white/5 backdrop-blur-xl px-12 lg:px-40 py-8">
+            <ul class="flex space-x-12 font-barlow tracking-[2.7px] text-sm uppercase">
+                <li><a href="index.html" class="hover:border-b-2 border-white/50 py-8">00 Home</a></li>
+                <li><a href="destination.html" class="hover:border-b-2 border-white/50 py-8">01 Destination</a></li>
+                <li><a href="crew.html" class="border-b-2 border-white py-8">02 Crew</a></li>
+                <li><a href="technology.html" class="hover:border-b-2 border-white/50 py-8">03 Technology</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-6 lg:px-40">
+        <h5 class="text-center md:text-left text-base md:text-xl lg:text-[28px] tracking-[4.75px] font-barlow uppercase mt-8 lg:mt-16">
+            <span class="text-white/25 font-bold mr-4">02</span> Meet your crew
+        </h5>
+
+        <div class="flex flex-col lg:flex-row items-center justify-between mt-12 lg:mt-0 lg:min-h-[700px]">
+            
+            <div class="order-2 lg:order-1 text-center lg:text-left lg:w-1/2">
+                <div class="flex flex-col-reverse lg:flex-col">
+                    <div class="mt-8 lg:mt-0">
+                        <h4 id="crew-role" class="font-bellefair text-lg md:text-2xl lg:text-[32px] text-white/50 uppercase">Commander</h4>
+                        <h2 id="crew-name" class="font-bellefair text-2xl md:text-[40px] lg:text-[56px] uppercase mt-2 mb-4 md:mb-6">Douglas Hurley</h2>
+                        <p id="crew-bio" class="font-text text-accent text-[15px] md:text-base lg:text-lg leading-relaxed max-w-[444px] mx-auto lg:mx-0">
+                            Douglas Gerald Hurley is an American engineer, former Marine Corps pilot and former NASA astronaut. He launched into space for the third time as commander of Crew Dragon Demo-2.
+                        </p>
+                    </div>
+
+                    <div class="flex justify-center lg:justify-start space-x-4 mt-8 lg:mt-24">
+                        <button onclick="updateCrew(0)" class="crew-dot w-3 h-3 lg:w-4 lg:h-4 bg-white rounded-full transition-opacity"></button>
+                        <button onclick="updateCrew(1)" class="crew-dot w-3 h-3 lg:w-4 lg:h-4 bg-white/20 hover:bg-white/50 rounded-full transition-opacity"></button>
+                        <button onclick="updateCrew(2)" class="crew-dot w-3 h-3 lg:w-4 lg:h-4 bg-white/20 hover:bg-white/50 rounded-full transition-opacity"></button>
+                        <button onclick="updateCrew(3)" class="crew-dot w-3 h-3 lg:w-4 lg:h-4 bg-white/20 hover:bg-white/50 rounded-full transition-opacity"></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="order-1 lg:order-2 w-full lg:w-1/2 flex justify-center border-b border-[#383B4B] lg:border-none">
+                <img id="crew-image" src="./assets/crew/image-douglas-hurley.png" alt="Crew Member" class="h-[223px] md:h-[532px] lg:h-[700px] w-auto">
+            </div>
+
+        </div>
+    </main>
+
+    <script src="./js/crew.js"></script>
+</body>
+</html>
